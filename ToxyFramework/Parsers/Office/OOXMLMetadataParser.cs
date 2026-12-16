@@ -80,8 +80,8 @@ namespace Toxy.Parsers
 			// counters are only reported if they are greater than zero
 			foreach (string name in new[] { "Characters", "CharactersWithSpaces", "Lines", "Notes", "Pages", "Paragraphs", "Words", "TotalTime" })
 			{
-				if (props.TryGetValue(name, out string text)
-					&& long.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out long number)
+if (props.TryGetValue(name, out string text)
+					&& int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out int number)
 					&& number > 0)
 				{
 					metadata.Add(name, number);
